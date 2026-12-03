@@ -1,0 +1,29 @@
+#!/bin/sh
+# chezmoi modify script for ~/.bashrc: the current file arrives on stdin and
+# whatever this prints replaces it.
+#
+# ~/.bashrc stays distro-owned (Fedora's skeleton, Debian/Ubuntu's, etc.); we
+# only make sure it sources ~/.bashrc.d/*, which chezmoi manages. Fedora's
+# skeleton already has that loop, so it is left byte-for-byte unchanged.
+
+tmp=$(mktemp) || exit 1
+trap 'rm -f "$tmp"' EXIT
+cat >"$tmp"
+
+cat "$tmp"
+
+if ! grep -q '\.bashrc\.d' "$tmp"; then
+    # Separate from existing content with a blank line, unless the file is empty.
+    [ -s "$tmp" ] && echo
+    cat <<'EOF'
+# Source ~/.bashrc.d/* (managed by chezmoi)
+if [ -d ~/.bashrc.d ]; then
+    for rc in ~/.bashrc.d/*; do
+        if [ -f "$rc" ]; then
+            . "$rc"
+        fi
+    done
+fi
+unset rc
+EOF
+fi
