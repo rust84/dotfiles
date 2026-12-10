@@ -11,7 +11,7 @@ fish_add_path "{{ .chezmoi.homeDir }}/.krew/bin"
 fish_add_path "{{ .chezmoi.homeDir }}/.go/bin"
 fish_add_path "{{ .chezmoi.homeDir }}/.cache/.bun/bin"
 
-set -U fish_greeting
+set -g fish_greeting
 
 # persist changes
 # if test -f "$XDG_CACHE_HOME/wal/wal"
