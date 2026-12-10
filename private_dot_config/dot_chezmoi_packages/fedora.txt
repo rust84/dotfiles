@@ -23,6 +23,5 @@
   socat
   gcc
   python-devel
-  thefuck
   ansible-lint
   maven
