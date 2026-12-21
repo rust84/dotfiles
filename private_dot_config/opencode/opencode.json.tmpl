@@ -38,8 +38,8 @@
         "gpt-6-luna": { "name": "GPT-6 Luna (proxy)", "limit": { "context": 1050000, "output": 128000 } },
         "ornith-1.5-35b": { "name": "Ornith 1.5 35B (local)", "limit": { "context": 262144, "output": 16384 } },
         "qwen3.8-27b": { "name": "Qwen 3.8 27B (local)", "limit": { "context": 261888, "output": 16384 } },
-        "qwen3.8-flash-next": { "name": "Qwen 3.8 Flash Next (local)", "limit": { "context": 261888, "output": 16384 } },
-        "qwen4-35b": { "name": "Qwen 4 35B (local)", "limit": { "context": 261888, "output": 16384 } }
+        "qwen3.8-flash-next": { "name": "Qwen 3.8 Flash Next (local)", "tool_call": true, "reasoning": true, "temperature": true, "attachment": true, "modalities": { "input": ["text", "image"], "output": ["text"] }, "limit": { "context": 491520, "output": 32768 } },
+        "qwen4-35b": { "name": "Qwen 4 35B (local)", "tool_call": true, "reasoning": true, "temperature": true, "attachment": true, "modalities": { "input": ["text", "image"], "output": ["text"] }, "limit": { "context": 1015808, "output": 32768 } }
       }
     }
   },
