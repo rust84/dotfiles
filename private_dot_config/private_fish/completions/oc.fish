@@ -1,1 +1,1 @@
-eval (opencode completion --shell fish)
+eval (opencode --completions fish)
